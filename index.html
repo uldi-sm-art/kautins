@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mārketinga plāns — Sansusī Mūziķu kautiņi, 4. turnīrs</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --bg-subtle: #f7f7f5;
+    --bg-panel: #fafaf8;
+    --border: #e5e5e0;
+    --border-strong: #c8c8c0;
+    --text: #2a2a2a;
+    --text-muted: #6b6b6b;
+    --text-subtle: #9a9a95;
+    --accent: #1a3a8f;
+    --accent-hover: #142d70;
+    --accent-soft: #e8eef9;
+    --done: #2d6b3f;
+    --done-soft: #e6f0e9;
+
+    --cat-soc: #1a3a8f;
+    --cat-med: #8b4513;
+    --cat-out: #6b3fa0;
+    --cat-sat: #1f6b6b;
+    --cat-bil: #8f1a3a;
+    --cat-log: #4a4a4a;
+
+    --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    --font-mono: "SF Mono", Menlo, Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: var(--font-body);
+    color: var(--text);
+    background: var(--bg);
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .app {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 32px 24px 80px;
+  }
+
+  /* Header */
+  header {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 24px;
+    margin-bottom: 24px;
+  }
+
+  h1 {
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    margin-bottom: 6px;
+  }
+
+  .subtitle {
+    color: var(--text-muted);
+    font-size: 13px;
+  }
+
+  /* Top bar with controls */
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 20px;
+    align-items: center;
+  }
+
+  .controls .spacer { flex: 1; }
+
+  button, .btn {
+    font-family: inherit;
+    font-size: 13px;
+    padding: 7px 14px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg);
+    color: var(--text);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.12s, border-color 0.12s;
+    white-space: nowrap;
+  }
+
+  button:hover, .btn:hover {
+    background: var(--bg-subtle);
+    border-color: var(--text-muted);
+  }
+
+  button.primary {
+    background: var(--accent);
+    color: white;
+    border-color: var(--accent);
+  }
+
+  button.primary:hover {
+    background: var(--accent-hover);
+    border-color: var(--accent-hover);
+  }
+
+  button.danger {
+    color: #8f1a3a;
+    border-color: #d4b0bc;
+  }
+
+  button.danger:hover {
+    background: #faeef2;
+    border-color: #8f1a3a;
+  }
+
+  /* Tabs */
+  .tabs {
+    display: flex;
+    gap: 0;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 20px;
+    overflow-x: auto;
+  }
+
+  .tab {
+    padding: 10px 16px;
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+    border-radius: 0;
+    white-space: nowrap;
+  }
+
+  .tab:hover {
+    color: var(--text);
+    background: none;
+  }
+
+  .tab.active {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+
+  /* Filter bar */
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 24px;
+    padding: 12px 16px;
+    background: var(--bg-subtle);
+    border-radius: 4px;
+    border: 1px solid var(--border);
+  }
+
+  .filter-bar label {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .filter-group {
+    display: flex;
+    gap: 4px;
+  }
+
+  .filter-btn {
+    font-size: 12px;
+    padding: 5px 10px;
+  }
+
+  .filter-btn.active {
+    background: var(--accent);
+    color: white;
+    border-color: var(--accent);
+  }
+
+  /* Progress overview */
+  .progress-overview {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .progress-card {
+    padding: 14px 16px;
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+  }
+
+  .progress-card .label {
+    font-size: 11px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 500;
+    margin-bottom: 6px;
+  }
+
+  .progress-card .value {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+  }
+
+  .progress-card .value .count {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 400;
+  }
+
+  .progress-bar {
+    height: 4px;
+    background: var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .progress-bar-fill {
+    height: 100%;
+    background: var(--accent);
+    transition: width 0.3s;
+  }
+
+  .progress-bar-fill.done {
+    background: var(--done);
+  }
+
+  /* Group sections */
+  .group {
+    margin-bottom: 28px;
+  }
+
+  .group-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding: 10px 14px;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    border-radius: 4px 4px 0 0;
+    border-bottom: none;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .group-header:hover { background: #f0f0ec; }
+
+  .group-title {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .group-meta {
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  .group-toggle {
+    color: var(--text-subtle);
+    font-size: 11px;
+    transition: transform 0.15s;
+  }
+
+  .group.collapsed .group-toggle {
+    transform: rotate(-90deg);
+  }
+
+  .group.collapsed .task-list {
+    display: none;
+  }
+
+  .task-list {
+    border: 1px solid var(--border);
+    border-top: none;
+    border-radius: 0 0 4px 4px;
+  }
+
+  /* Task row */
+  .task {
+    display: grid;
+    grid-template-columns: 28px 110px 1fr 130px 130px;
+    gap: 12px;
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border);
+    align-items: start;
+    background: var(--bg);
+  }
+
+  .task:last-child { border-bottom: none; }
+
+  .task:hover { background: var(--bg-panel); }
+
+  .task.done {
+    opacity: 0.6;
+    background: var(--done-soft);
+  }
+
+  .task.done:hover { background: #d9eadd; }
+
+  .task.done .task-name {
+    text-decoration: line-through;
+    color: var(--text-muted);
+  }
+
+  .task-checkbox {
+    margin-top: 2px;
+  }
+
+  .task-checkbox input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+    accent-color: var(--done);
+  }
+
+  .task-meta {
+    font-size: 11px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-weight: 500;
+  }
+
+  .task-category {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 3px;
+    color: white;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+  }
+
+  .cat-soc { background: var(--cat-soc); }
+  .cat-med { background: var(--cat-med); }
+  .cat-out { background: var(--cat-out); }
+  .cat-sat { background: var(--cat-sat); }
+  .cat-bil { background: var(--cat-bil); }
+  .cat-log { background: var(--cat-log); }
+
+  .task-name {
+    font-size: 13px;
+    color: var(--text);
+    line-height: 1.45;
+    margin-bottom: 4px;
+    font-weight: 500;
+  }
+
+  .task-event {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 4px;
+  }
+
+  .task-input {
+    font-family: inherit;
+    font-size: 12px;
+    padding: 5px 7px;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    background: var(--bg);
+    color: var(--text);
+    width: 100%;
+    transition: border-color 0.12s;
+  }
+
+  .task-input:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+
+  .task-input.notes {
+    resize: vertical;
+    min-height: 28px;
+    font-family: inherit;
+  }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.4);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    padding: 20px;
+  }
+
+  .modal-backdrop.active { display: flex; }
+
+  .modal {
+    background: var(--bg);
+    border-radius: 6px;
+    padding: 24px;
+    max-width: 420px;
+    width: 100%;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+  }
+
+  .modal h3 {
+    font-size: 16px;
+    margin-bottom: 12px;
+    font-weight: 600;
+  }
+
+  .modal p {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+  }
+
+  .modal-actions {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+  }
+
+  /* Status messages */
+  .status-msg {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    padding: 10px 16px;
+    background: var(--text);
+    color: white;
+    border-radius: 4px;
+    font-size: 13px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.2s, transform 0.2s;
+    pointer-events: none;
+    z-index: 200;
+  }
+
+  .status-msg.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .empty-state {
+    padding: 40px 20px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 13px;
+    border: 1px dashed var(--border);
+    border-radius: 4px;
+  }
+
+  .loading {
+    padding: 40px 20px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 13px;
+  }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .task {
+      grid-template-columns: 28px 1fr;
+      gap: 8px;
+    }
+    .task-meta-col {
+      grid-column: 2;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .task-content-col {
+      grid-column: 2;
+    }
+    .task-input-col {
+      grid-column: 2;
+    }
+    .task-input-col .task-input {
+      margin-bottom: 6px;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .app { padding: 20px 14px 60px; }
+    h1 { font-size: 18px; }
+    .controls { gap: 6px; }
+    button, .btn { font-size: 12px; padding: 6px 10px; }
+    .tab { padding: 8px 12px; font-size: 12px; }
+  }
+
+  /* Hidden file input */
+  #importFile { display: none; }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <header>
+    <h1>Mārketinga plāns — Sansusī Mūziķu kautiņi, 4. turnīrs</h1>
+    <div class="subtitle">Četru pasākumu sērija: 16. jūnijs, 7. jūlijs, 8. septembris, 29. septembris (visi otrdienās, 2026)</div>
+
+    <div class="controls">
+      <button class="primary" id="btnExport">Eksportēt JSON</button>
+      <button id="btnImport">Importēt JSON</button>
+      <input type="file" id="importFile" accept=".json,application/json">
+      <div class="spacer"></div>
+      <button class="danger" id="btnReset">Atiestatīt visu</button>
+    </div>
+  </header>
+
+  <div class="tabs" id="tabs">
+    <button class="tab active" data-view="event">Skats pēc pasākuma</button>
+    <button class="tab" data-view="time">Skats pēc laika</button>
+    <button class="tab" data-view="category">Skats pēc kategorijas</button>
+  </div>
+
+  <div class="filter-bar">
+    <label>Statuss:</label>
+    <div class="filter-group" id="statusFilters">
+      <button class="filter-btn active" data-filter="all">Visi</button>
+      <button class="filter-btn" data-filter="open">Tikai neizpildītie</button>
+      <button class="filter-btn" data-filter="done">Tikai izpildītie</button>
+    </div>
+  </div>
+
+  <div class="progress-overview" id="progressOverview"></div>
+
+  <div id="content">
+    <div class="loading">Notiek datu ielāde...</div>
+  </div>
+
+</div>
+
+<!-- Reset confirmation modal -->
+<div class="modal-backdrop" id="resetModal">
+  <div class="modal">
+    <h3>Atiestatīt visus datus?</h3>
+    <p>Šī darbība neatgriezeniski izdzēsīs visus uzdevumu statusus, atbildīgās personas un piezīmes. Sākotnējie uzdevumi tiks ielādēti no jauna.</p>
+    <div class="modal-actions">
+      <button id="btnResetCancel">Atcelt</button>
+      <button class="danger" id="btnResetConfirm">Dzēst un atiestatīt</button>
+    </div>
+  </div>
+</div>
+
+<div class="status-msg" id="statusMsg"></div>
+
+<script>
+// ========================================================================
+// DATU STRUKTŪRA
+// ========================================================================
+
+const EVENTS = [
+  { id: 'e1', name: '1/8 fināls #1',          date: '2026-06-16', short: '16.06.' },
+  { id: 'e2', name: '1/8 fināls #2',          date: '2026-07-07', short: '07.07.' },
+  { id: 'e3', name: 'Ceturtdaļfināls',        date: '2026-09-08', short: '08.09.' },
+  { id: 'e4', name: 'Pusfināls + Fināls',     date: '2026-09-29', short: '29.09.' },
+];
+
+const CATEGORIES = {
+  soc: { name: 'Sociālie tīkli',     class: 'cat-soc' },
+  med: { name: 'Vietējie mediji',    class: 'cat-med' },
+  out: { name: 'Outdoor',            class: 'cat-out' },
+  sat: { name: 'Saturs',             class: 'cat-sat' },
+  bil: { name: 'Biļešu tirdzniecība',class: 'cat-bil' },
+  log: { name: 'Loģistika',          class: 'cat-log' },
+};
+
+const PHASES = [
+  { id: 'pbil',name: 'Biļešu tirdzniecība',order: 0 },
+  { id: 'p8w', name: '8 nedēļas pirms', order: 1 },
+  { id: 'p4w', name: '4 nedēļas pirms', order: 2 },
+  { id: 'p2w', name: '2 nedēļas pirms', order: 3 },
+  { id: 'p1w', name: '1 nedēļa pirms',  order: 4 },
+  { id: 'pday',name: 'Pasākuma diena',  order: 5 },
+  { id: 'ppost',name: 'Pēc pasākuma',   order: 6 },
+];
+
+// Aprēķina termiņu kā datums dienas pirms pasākuma
+function offsetDate(eventDate, daysBefore) {
+  const d = new Date(eventDate);
+  d.setDate(d.getDate() - daysBefore);
+  return d.toISOString().slice(0, 10);
+}
+
+// Sākotnējais uzdevumu saraksts
+function buildInitialTasks() {
+  const tasks = [];
+  let id = 1;
+
+  // 8 nedēļas pirms 1/8 fināla #1 — visiem pasākumiem kopīgi
+  const startDate = offsetDate(EVENTS[0].date, 56);
+  tasks.push(
+    { id: id++, phase: 'p8w', category: 'soc', name: 'Izsludināt visu turnīru ar visu 4 datumu kalendāru', deadline: startDate, owner: '', notes: '', events: ['all'], done: false },
+    { id: id++, phase: 'p8w', category: 'sat', name: 'Sagatavot vizuālos materiālus (poster, FB/IG assets)',deadline: startDate, owner: '', notes: '', events: ['all'], done: false },
+  );
+
+  // Biļešu tirdzniecība — viens datums visam
+  tasks.push(
+    { id: id++, phase: 'pbil', category: 'bil', name: 'Atvērt biļešu tirdzniecību (4 vakaru biļete + individuālās biļetes uz visiem 4 pasākumiem)', deadline: '2026-05-05', owner: '', notes: '', events: ['all'], done: false },
+  );
+
+  // Per-event uzdevumi
+  EVENTS.forEach(ev => {
+    // 4 nedēļas pirms
+    const d4w = offsetDate(ev.date, 28);
+    tasks.push(
+      { id: id++, phase: 'p4w', category: 'soc', name: 'Paziņot dalībniekus',                                            deadline: d4w, owner: '', notes: '', events: [ev.id], done: false },
+      { id: id++, phase: 'p4w', category: 'sat', name: 'Izveidot individuālos vizuālos materiālus dalībniekiem',         deadline: d4w, owner: '', notes: '', events: [ev.id], done: false },
+      { id: id++, phase: 'p4w', category: 'log', name: 'Aktivizēt dalībnieku kontus (nosūtīt materiālu paketi)',         deadline: d4w, owner: '', notes: '', events: [ev.id], done: false },
+    );
+
+    // 2 nedēļas pirms
+    const d2w = offsetDate(ev.date, 14);
+    tasks.push(
+      { id: id++, phase: 'p2w', category: 'sat', name: 'Publicēt dalībnieku iepazīstināšanas video',                     deadline: d2w, owner: '', notes: '', events: [ev.id], done: false },
+      { id: id++, phase: 'p2w', category: 'med', name: 'Nosūtīt preses relīzi medijiem',                                 deadline: d2w, owner: '', notes: '', events: [ev.id], done: false },
+      { id: id++, phase: 'p2w', category: 'soc', name: 'Sākt Meta Ads kampaņu',                                          deadline: d2w, owner: '', notes: '', events: [ev.id], done: false },
+      { id: id++, phase: 'p2w', category: 'med', name: 'Piedāvāt intervijas Radio NABA, SWH, Pieci.lv',                  deadline: d2w, owner: '', notes: '', events: [ev.id], done: false },
+    );
+
+    // 1 nedēļa pirms
+    const d1w = offsetDate(ev.date, 7);
+    tasks.push(
+      { id: id++, phase: 'p1w', category: 'out', name: 'Izvietot outdoor materiālus (Miera iela, Tallinas kvartāls, Kalnciems, Spīķeri)', deadline: d1w, owner: '', notes: '', events: [ev.id], done: false },
+      { id: id++, phase: 'p1w', category: 'out', name: 'Izlikt plakātus kafejnīcās un bāros',                             deadline: d1w, owner: '', notes: '', events: [ev.id], done: false },
+      { id: id++, phase: 'p1w', category: 'soc', name: 'Aktivizēt retargeting reklāmas',                                 deadline: d1w, owner: '', notes: '', events: [ev.id], done: false },
+      { id: id++, phase: 'p1w', category: 'med', name: 'Pēdējā preses atgādinājuma sūtīšana',                            deadline: d1w, owner: '', notes: '', events: [ev.id], done: false },
+    );
+
+    // Pasākuma diena
+    tasks.push(
+      { id: id++, phase: 'pday', category: 'soc', name: 'Stories visu dienu',                                            deadline: ev.date, owner: '', notes: '', events: [ev.id], done: false },
+      { id: id++, phase: 'pday', category: 'soc', name: 'Last-call biļešu paziņojums',                                   deadline: ev.date, owner: '', notes: '', events: [ev.id], done: false },
+      { id: id++, phase: 'pday', category: 'log', name: 'Tehniskā pārbaude uz vietas',                                   deadline: ev.date, owner: '', notes: '', events: [ev.id], done: false },
+    );
+
+    // Pēc pasākuma
+    const dpost = offsetDate(ev.date, -2); // 2 dienas pēc
+    tasks.push(
+      { id: id++, phase: 'ppost', category: 'sat', name: 'Publicēt fotogrāfijas',                                        deadline: dpost, owner: '', notes: '', events: [ev.id], done: false },
+      { id: id++, phase: 'ppost', category: 'sat', name: 'Publicēt video momentus',                                      deadline: dpost, owner: '', notes: '', events: [ev.id], done: false },
+      { id: id++, phase: 'ppost', category: 'soc', name: 'Paziņot rezultātus',                                           deadline: dpost, owner: '', notes: '', events: [ev.id], done: false },
+      { id: id++, phase: 'ppost', category: 'soc', name: 'Paziņot nākamo posmu',                                         deadline: dpost, owner: '', notes: '', events: [ev.id], done: false },
+      { id: id++, phase: 'ppost', category: 'log', name: 'Apmeklētāju aptauja',                                          deadline: dpost, owner: '', notes: '', events: [ev.id], done: false },
+    );
+  });
+
+  return tasks;
+}
+
+// ========================================================================
+// SAGLABĀŠANA
+// ========================================================================
+
+const STORAGE_KEY = 'sansusi-marketing-plan-v1';
+
+async function loadTasks() {
+  try {
+    const result = await window.storage.get(STORAGE_KEY);
+    if (result && result.value) {
+      return JSON.parse(result.value);
+    }
+  } catch (err) {
+    // Atslēga neeksistē — pirmā palaišana
+  }
+  // Pirmā palaišana — saglabājam sākotnējo stāvokli
+  const initial = buildInitialTasks();
+  await saveTasks(initial);
+  return initial;
+}
+
+async function saveTasks(tasks) {
+  try {
+    await window.storage.set(STORAGE_KEY, JSON.stringify(tasks));
+  } catch (err) {
+    showStatus('Kļūda saglabājot datus');
+    console.error(err);
+  }
+}
+
+async function clearStorage() {
+  try {
+    await window.storage.delete(STORAGE_KEY);
+  } catch (err) {
+    console.error(err);
+  }
+}
+
+// ========================================================================
+// STĀVOKLIS
+// ========================================================================
+
+let state = {
+  tasks: [],
+  view: 'event',
+  filter: 'all',
+  collapsed: new Set(),
+};
+
+// ========================================================================
+// PALĪGFUNKCIJAS
+// ========================================================================
+
+function formatDate(iso) {
+  if (!iso) return '';
+  const d = new Date(iso);
+  const day = String(d.getDate()).padStart(2, '0');
+  const month = String(d.getMonth() + 1).padStart(2, '0');
+  return `${day}.${month}.${d.getFullYear()}`;
+}
+
+function getEventNames(eventIds) {
+  if (eventIds.includes('all')) return 'Visi pasākumi';
+  return eventIds
+    .map(id => EVENTS.find(e => e.id === id))
+    .filter(Boolean)
+    .map(e => `${e.name} (${e.short})`)
+    .join(', ');
+}
+
+function filterByStatus(tasks) {
+  if (state.filter === 'open') return tasks.filter(t => !t.done);
+  if (state.filter === 'done') return tasks.filter(t => t.done);
+  return tasks;
+}
+
+function tasksForEvent(eventId) {
+  return state.tasks.filter(t => t.events.includes(eventId) || t.events.includes('all'));
+}
+
+function showStatus(msg) {
+  const el = document.getElementById('statusMsg');
+  el.textContent = msg;
+  el.classList.add('visible');
+  clearTimeout(showStatus._t);
+  showStatus._t = setTimeout(() => el.classList.remove('visible'), 2200);
+}
+
+// ========================================================================
+// PROGRESS RĀDĪTĀJI
+// ========================================================================
+
+function renderProgressOverview() {
+  const container = document.getElementById('progressOverview');
+  const cards = [];
+
+  // Kopējais
+  const total = state.tasks.length;
+  const done = state.tasks.filter(t => t.done).length;
+  const pct = total ? Math.round((done / total) * 100) : 0;
+  cards.push(progressCard('Kopējais progress', pct, done, total, true));
+
+  if (state.view === 'event') {
+    EVENTS.forEach(ev => {
+      const evTasks = tasksForEvent(ev.id);
+      const evDone = evTasks.filter(t => t.done).length;
+      const evPct = evTasks.length ? Math.round((evDone / evTasks.length) * 100) : 0;
+      cards.push(progressCard(`${ev.name} — ${ev.short}`, evPct, evDone, evTasks.length));
+    });
+  } else if (state.view === 'category') {
+    Object.entries(CATEGORIES).forEach(([key, cat]) => {
+      const ctasks = state.tasks.filter(t => t.category === key);
+      const cdone = ctasks.filter(t => t.done).length;
+      const cpct = ctasks.length ? Math.round((cdone / ctasks.length) * 100) : 0;
+      cards.push(progressCard(cat.name, cpct, cdone, ctasks.length));
+    });
+  } else {
+    // Time view — pa fāzēm
+    PHASES.forEach(ph => {
+      const ptasks = state.tasks.filter(t => t.phase === ph.id);
+      const pdone = ptasks.filter(t => t.done).length;
+      const ppct = ptasks.length ? Math.round((pdone / ptasks.length) * 100) : 0;
+      cards.push(progressCard(ph.name, ppct, pdone, ptasks.length));
+    });
+  }
+
+  container.innerHTML = cards.join('');
+}
+
+function progressCard(label, pct, done, total, primary = false) {
+  const fillClass = pct === 100 ? 'done' : '';
+  return `
+    <div class="progress-card">
+      <div class="label">${label}</div>
+      <div class="value">${pct}% <span class="count">${done}/${total}</span></div>
+      <div class="progress-bar"><div class="progress-bar-fill ${fillClass}" style="width: ${pct}%"></div></div>
+    </div>
+  `;
+}
+
+// ========================================================================
+// UZDEVUMU RENDERING
+// ========================================================================
+
+function escapeHtml(s) {
+  if (s == null) return '';
+  return String(s)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function renderTask(task) {
+  const cat = CATEGORIES[task.category];
+  const phase = PHASES.find(p => p.id === task.phase);
+  return `
+    <div class="task ${task.done ? 'done' : ''}" data-id="${task.id}">
+      <div class="task-checkbox">
+        <input type="checkbox" data-action="toggle" data-id="${task.id}" ${task.done ? 'checked' : ''}>
+      </div>
+      <div class="task-meta-col">
+        <span class="task-category ${cat.class}">${cat.name}</span>
+        <div class="task-meta" style="margin-top: 4px;">${phase ? phase.name : ''}</div>
+        <div class="task-meta" style="margin-top: 2px;">Termiņš: ${formatDate(task.deadline)}</div>
+      </div>
+      <div class="task-content-col">
+        <div class="task-name">${escapeHtml(task.name)}</div>
+        <div class="task-event">${getEventNames(task.events)}</div>
+      </div>
+      <div class="task-input-col">
+        <input type="text" class="task-input" placeholder="Atbildīgā persona"
+               data-action="owner" data-id="${task.id}" value="${escapeHtml(task.owner)}">
+      </div>
+      <div class="task-input-col">
+        <textarea class="task-input notes" rows="1" placeholder="Piezīmes"
+                  data-action="notes" data-id="${task.id}">${escapeHtml(task.notes)}</textarea>
+      </div>
+    </div>
+  `;
+}
+
+function renderGroup(groupId, title, meta, tasks) {
+  const collapsed = state.collapsed.has(groupId) ? 'collapsed' : '';
+  if (tasks.length === 0) {
+    return `
+      <div class="group ${collapsed}" data-group="${groupId}">
+        <div class="group-header" data-action="toggle-group" data-group="${groupId}">
+          <div class="group-title"><span class="group-toggle">▼</span> ${escapeHtml(title)}</div>
+          <div class="group-meta">${escapeHtml(meta)} · 0 uzdevumi</div>
+        </div>
+        <div class="task-list"><div class="empty-state">Šajā filtrā nav uzdevumu</div></div>
+      </div>
+    `;
+  }
+  const done = tasks.filter(t => t.done).length;
+  return `
+    <div class="group ${collapsed}" data-group="${groupId}">
+      <div class="group-header" data-action="toggle-group" data-group="${groupId}">
+        <div class="group-title"><span class="group-toggle">▼</span> ${escapeHtml(title)}</div>
+        <div class="group-meta">${escapeHtml(meta)} · ${done}/${tasks.length} izpildīti</div>
+      </div>
+      <div class="task-list">${tasks.map(renderTask).join('')}</div>
+    </div>
+  `;
+}
+
+function renderContent() {
+  const container = document.getElementById('content');
+  let html = '';
+
+  if (state.view === 'event') {
+    EVENTS.forEach(ev => {
+      let tasks = tasksForEvent(ev.id);
+      tasks = filterByStatus(tasks);
+      // Sort by phase order, then deadline
+      tasks.sort((a, b) => {
+        const pa = PHASES.find(p => p.id === a.phase)?.order || 0;
+        const pb = PHASES.find(p => p.id === b.phase)?.order || 0;
+        if (pa !== pb) return pa - pb;
+        return (a.deadline || '').localeCompare(b.deadline || '');
+      });
+      const meta = `${formatDate(ev.date)} · otrdiena`;
+      html += renderGroup(`event-${ev.id}`, ev.name, meta, tasks);
+    });
+  } else if (state.view === 'time') {
+    // Sort by phase order
+    const sorted = [...PHASES].sort((a, b) => a.order - b.order);
+    sorted.forEach(ph => {
+      let tasks = state.tasks.filter(t => t.phase === ph.id);
+      tasks = filterByStatus(tasks);
+      tasks.sort((a, b) => (a.deadline || '').localeCompare(b.deadline || ''));
+      html += renderGroup(`phase-${ph.id}`, ph.name, `Posms`, tasks);
+    });
+  } else if (state.view === 'category') {
+    Object.entries(CATEGORIES).forEach(([key, cat]) => {
+      let tasks = state.tasks.filter(t => t.category === key);
+      tasks = filterByStatus(tasks);
+      tasks.sort((a, b) => {
+        const pa = PHASES.find(p => p.id === a.phase)?.order || 0;
+        const pb = PHASES.find(p => p.id === b.phase)?.order || 0;
+        if (pa !== pb) return pa - pb;
+        return (a.deadline || '').localeCompare(b.deadline || '');
+      });
+      html += renderGroup(`cat-${key}`, cat.name, `Kategorija`, tasks);
+    });
+  }
+
+  container.innerHTML = html || '<div class="empty-state">Nav uzdevumu, kas atbilst pašreizējam filtram</div>';
+}
+
+function render() {
+  renderProgressOverview();
+  renderContent();
+}
+
+// ========================================================================
+// NOTIKUMU APSTRĀDE
+// ========================================================================
+
+// Tab switching
+document.getElementById('tabs').addEventListener('click', (e) => {
+  const btn = e.target.closest('.tab');
+  if (!btn) return;
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  state.view = btn.dataset.view;
+  render();
+});
+
+// Filter switching
+document.getElementById('statusFilters').addEventListener('click', (e) => {
+  const btn = e.target.closest('.filter-btn');
+  if (!btn) return;
+  document.querySelectorAll('#statusFilters .filter-btn').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  state.filter = btn.dataset.filter;
+  render();
+});
+
+// Task interactions (event delegation)
+document.getElementById('content').addEventListener('change', async (e) => {
+  const target = e.target;
+  const action = target.dataset.action;
+  const id = parseInt(target.dataset.id, 10);
+
+  if (action === 'toggle') {
+    const task = state.tasks.find(t => t.id === id);
+    if (task) {
+      task.done = target.checked;
+      await saveTasks(state.tasks);
+      render();
+    }
+  } else if (action === 'owner') {
+    const task = state.tasks.find(t => t.id === id);
+    if (task) {
+      task.owner = target.value;
+      await saveTasks(state.tasks);
+    }
+  } else if (action === 'notes') {
+    const task = state.tasks.find(t => t.id === id);
+    if (task) {
+      task.notes = target.value;
+      await saveTasks(state.tasks);
+    }
+  }
+});
+
+// Auto-save on text input blur
+document.getElementById('content').addEventListener('input', (e) => {
+  const target = e.target;
+  if (!target.classList.contains('task-input')) return;
+  // Debounced save handled by change event; we update state immediately for UI consistency
+  const action = target.dataset.action;
+  const id = parseInt(target.dataset.id, 10);
+  const task = state.tasks.find(t => t.id === id);
+  if (task) {
+    if (action === 'owner') task.owner = target.value;
+    if (action === 'notes') task.notes = target.value;
+    // Debounce save
+    clearTimeout(target._saveTimer);
+    target._saveTimer = setTimeout(() => saveTasks(state.tasks), 500);
+  }
+});
+
+// Group collapse/expand
+document.getElementById('content').addEventListener('click', (e) => {
+  const header = e.target.closest('[data-action="toggle-group"]');
+  if (!header) return;
+  const groupId = header.dataset.group;
+  if (state.collapsed.has(groupId)) {
+    state.collapsed.delete(groupId);
+  } else {
+    state.collapsed.add(groupId);
+  }
+  // Toggle without full re-render for smoother UX
+  const groupEl = document.querySelector(`[data-group="${groupId}"]`);
+  if (groupEl) groupEl.classList.toggle('collapsed');
+});
+
+// Export
+document.getElementById('btnExport').addEventListener('click', () => {
+  const data = {
+    exported_at: new Date().toISOString(),
+    project: 'Sansusī Mūziķu kautiņi 4. turnīrs',
+    tasks: state.tasks,
+  };
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  const stamp = new Date().toISOString().slice(0, 10);
+  a.download = `sansusi-marketing-plan-${stamp}.json`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  showStatus('Dati eksportēti');
+});
+
+// Import
+document.getElementById('btnImport').addEventListener('click', () => {
+  document.getElementById('importFile').click();
+});
+
+document.getElementById('importFile').addEventListener('change', async (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  try {
+    const text = await file.text();
+    const parsed = JSON.parse(text);
+    let tasks;
+    if (Array.isArray(parsed)) tasks = parsed;
+    else if (parsed && Array.isArray(parsed.tasks)) tasks = parsed.tasks;
+    else throw new Error('Neder formāts');
+    // Basic validation
+    if (!tasks.every(t => t.id && t.name && t.category && t.phase)) {
+      throw new Error('Trūkst nepieciešamo lauku');
+    }
+    state.tasks = tasks;
+    await saveTasks(state.tasks);
+    render();
+    showStatus('Dati importēti veiksmīgi');
+  } catch (err) {
+    showStatus('Kļūda importējot: ' + err.message);
+    console.error(err);
+  }
+  e.target.value = '';
+});
+
+// Reset modal
+const resetModal = document.getElementById('resetModal');
+document.getElementById('btnReset').addEventListener('click', () => {
+  resetModal.classList.add('active');
+});
+document.getElementById('btnResetCancel').addEventListener('click', () => {
+  resetModal.classList.remove('active');
+});
+document.getElementById('btnResetConfirm').addEventListener('click', async () => {
+  await clearStorage();
+  state.tasks = buildInitialTasks();
+  await saveTasks(state.tasks);
+  resetModal.classList.remove('active');
+  render();
+  showStatus('Dati atiestatīti');
+});
+
+// Modal backdrop click
+resetModal.addEventListener('click', (e) => {
+  if (e.target === resetModal) resetModal.classList.remove('active');
+});
+
+// ========================================================================
+// INICIALIZĀCIJA
+// ========================================================================
+
+(async function init() {
+  state.tasks = await loadTasks();
+  render();
+})();
+</script>
+</body>
+</html>
